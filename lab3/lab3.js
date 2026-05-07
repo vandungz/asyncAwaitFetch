@@ -1,4 +1,4 @@
-const API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=10";z
+const API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=10";
 // error: const API_URL = "https://jsonplaceholder.typicode.com/WRONG_ENDPOINT";
 
 const btn = document.getElementById('load-btn');

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Load Posts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0e0e10;
+      --surface:  #18181c;
+      --border:   #2a2a32;
+      --accent:   #c8f24e;
+      --text:     #e8e8ec;
+      --muted:    #6b6b78;
+      --radius:   6px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header .label {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    /* ── Button ── */
+    #load-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: #0e0e10;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      margin-bottom: 40px;
+    }
+
+    #load-btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,242,78,.25); }
+    #load-btn:active { transform: translateY(0);    box-shadow: none; }
+
+    #load-btn .icon {
+      width: 18px; height: 18px;
+      transition: transform .4s;
+    }
+
+    #load-btn.loading .icon {
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── List container ── */
+    #post-list-wrap {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* ── ul placeholder — JS sẽ append <li> vào đây ── */
+    #post-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Optional: style li nếu muốn — JS chỉ cần tạo <li> và append */
+    #post-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      animation: fadeUp .25s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* stagger delay via nth-child */
+    #post-list li:nth-child(1)  { animation-delay: .02s }
+    #post-list li:nth-child(2)  { animation-delay: .05s }
+    #post-list li:nth-child(3)  { animation-delay: .08s }
+    #post-list li:nth-child(4)  { animation-delay: .11s }
+    #post-list li:nth-child(5)  { animation-delay: .14s }
+    #post-list li:nth-child(6)  { animation-delay: .17s }
+    #post-list li:nth-child(7)  { animation-delay: .20s }
+    #post-list li:nth-child(8)  { animation-delay: .23s }
+    #post-list li:nth-child(9)  { animation-delay: .26s }
+    #post-list li:nth-child(10) { animation-delay: .29s }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="label">DOM Integration Exercise</p>
+    <h1>UI <span>Connector</span></h1>
+  </header>
+
+  <!-- Nút trigger — JS lắng nghe click ở đây -->
+  <button id="load-btn">
+    <!-- Spinner icon -->
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+    </svg>
+    Load Posts
+  </button>
+
+  <!-- Vùng chứa list — JS append <li> vào #post-list -->
+  <section id="post-list-wrap">
+    <ul id="post-list">
+      <!-- <li> tags sẽ được append vào đây bằng JS -->
+    </ul>
+  </section>
+
+  <script src="lab2.js"></script>
+</body>
+</html>
